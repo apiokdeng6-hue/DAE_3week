@@ -1,22 +1,407 @@
-body{
-    background-image: url(IMG_8022.jpg);
+/* ============================================
+   CSS VARIABLES — one place to control colors
+   ============================================ */
+:root {
+    --green:    #1bcd2a;   /* South Sudan flag green */
+    --black:    #0d0d0d;
+    --cream:    #fdf6ec;
+    --gold:     #c8922a;
+    --dark:     #1a1a2e;
+    --text:     #2d2d2d;
+    --light-bg: #f7f3ee;
+    --shadow:   0 6px 30px rgba(0,0,0,0.12);
+    --radius:   14px;
+    --font-head: 'Playfair Display', Georgia, serif;
+    --font-body: 'Lora', Georgia, serif;
 }
 
-h1{
-    color: rgb(27, 205, 42);
+/* ============================================
+   RESET — removes browser default spacing
+   ============================================ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-.dropdown-title {
-    cursor: pointer;
-    background: #2c3e50;
+
+/* ============================================
+   BASE BODY STYLES
+   ============================================ */
+body {
+    font-family: var(--font-body);
+    background-color: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* ============================================
+   HERO / HEADER
+   The hero uses your photo as the background.
+   background-size: cover = fills the whole area
+   background-position: center = keeps the most
+   important part of the photo visible
+   ============================================ */
+.hero {
+    position: relative;          /* needed so children can be positioned inside it */
+    min-height: 100vh;           /* fills the whole screen height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: url('IMG_8022.jpg');
+    background-size: cover;      /* stretches photo to fill the whole section */
+    background-position: center top; /* keeps the children/faces visible */
+    background-attachment: fixed; /* parallax effect — image stays as you scroll */
+    overflow: hidden;
+}
+
+/* Dark overlay so the white text is easy to read over the photo.
+   Without this, light text on a bright photo would be unreadable.
+   rgba(0,0,0,0.55) = black at 55% opacity */
+.hero-overlay {
+    position: absolute;
+    inset: 0;                    /* shorthand for top/right/bottom/left: 0 */
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.60) 0%,       /* darker at top where the title sits */
+        rgba(0, 0, 0, 0.40) 60%,
+        rgba(0, 0, 0, 0.65) 100%       /* darker again at the bottom */
+    );
+    pointer-events: none;        /* so it doesn't block clicks */
+}
+
+/* The text content inside the hero */
+.hero-content {
+    position: relative;         /* sits above the overlay */
+    z-index: 1;
+    max-width: 750px;
+    padding: 40px 20px;
+    animation: fadeUp 1s ease both;  /* animates in on page load */
+}
+
+/* Small label above the main title */
+.hero-subtitle {
+    font-family: var(--font-body);
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    font-size: 1rem;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+/* The big main title */
+.hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.4rem, 6vw, 4.5rem);  /* clamp = responsive font size */
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    font-weight: 900;
+}
+
+/* The description below the title */
+.hero-tagline {
+    color: rgba(255,255,255,0.78);
+    font-size: 1.05rem;
+    max-width: 580px;
+    margin: 0 auto 36px;
+}
+
+/* The "Explore ↓" button */
+.hero-btn {
+    display: inline-block;
+    padding: 14px 38px;
+    background: transparent;
+    border: 2px solid var(--green);
+    color: var(--green);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border-radius: 50px;           /* pill shape */
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: all 0.3s ease;     /* smooth hover animation */
+}
+
+.hero-btn:hover {
+    background: var(--green);
+    color: #000;
+    transform: translateY(-3px);   /* lifts up slightly on hover */
+    box-shadow: 0 8px 24px rgba(27,205,42,0.3);
+}
+
+/* ============================================
+   CONTAINER — centers content with a max width
+   ============================================ */
+.container {
+    width: 90%;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   CENTRAL QUESTION SECTION
+   ============================================ */
+.question-section {
+    padding: 80px 0 60px;
+    background: var(--cream);
+}
+
+/* The highlighted box for the main question */
+.question-box {
+    background: white;
+    border-left: 5px solid var(--gold);   /* gold left border accent */
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    margin-bottom: 36px;
+}
+
+/* Small "Central Question" label */
+.label {
+    display: inline-block;
+    background: var(--gold);
     color: white;
-    padding: 15px;
-    border-radius: 5px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-family: var(--font-body);
 }
 
-.dropdown-content {
-    display: none;
-    padding: 15px;
-    background: #f4f4f4;
-    border-radius: 5px;
-    margin-top: 5px;
+.question-box h2 {
+    font-family: var(--font-head);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--dark);
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+
+.question-box p {
+    color: #555;
+    font-size: 1.02rem;
+}
+
+/* ============================================
+   TOPIC PILLS — the colored tag buttons
+   ============================================ */
+.topic-pills {
+    display: flex;
+    flex-wrap: wrap;       /* wraps to next line on small screens */
+    gap: 12px;
+    justify-content: center;
+}
+
+.pill {
+    background: var(--dark);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.92rem;
+    font-family: var(--font-body);
+    letter-spacing: 0.03em;
+    transition: transform 0.2s ease, background 0.2s ease;
+    cursor: default;
+}
+
+.pill:hover {
+    background: var(--green);
+    color: #000;
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   TOPICS / ACCORDION SECTION
+   ============================================ */
+.topics-section {
+    padding: 60px 0 80px;
+    background: var(--light-bg);
+}
+
+/* Section title above the accordions */
+.section-heading {
+    font-family: var(--font-head);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--dark);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Each accordion card */
+.accordion-item {
+    background: white;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    overflow: hidden;              /* hides content when collapsed */
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s ease;
+}
+
+.accordion-item:hover {
+    box-shadow: var(--shadow);
+}
+
+/* The clickable header button of each accordion */
+.accordion-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    background: none;
+    border: none;
+    cursor: pointer;             /* pointer cursor shows it's clickable */
+    text-align: left;
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    color: var(--dark);
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.accordion-header:hover {
+    background: rgba(27,205,42,0.06);  /* subtle green tint on hover */
+}
+
+/* The emoji icon */
+.acc-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;              /* won't squish on small screens */
+}
+
+/* The title text grows to fill space */
+.acc-title {
+    flex: 1;
+}
+
+/* The ˅ arrow that rotates when open */
+.acc-arrow {
+    font-size: 1.4rem;
+    color: var(--green);
+    transition: transform 0.3s ease;   /* smooth rotation */
+    display: inline-block;
+}
+
+/* When the header has aria-expanded="true", rotate the arrow */
+.accordion-header[aria-expanded="true"] .acc-arrow {
+    transform: rotate(180deg);
+}
+
+/* The hidden/shown content body */
+.accordion-body {
+    display: none;               /* hidden by default */
+    padding: 0 24px 24px 58px;  /* left padding aligns under the title */
+    color: #4a4a4a;
+    font-size: 1rem;
+    line-height: 1.8;
+    border-top: 1px solid #f0ece4;
+    animation: slideDown 0.3s ease;
+}
+
+/* When the .show class is added by JS */
+.accordion-body.show {
+    display: block;
+}
+
+/* ============================================
+   CONCLUSION BLOCKQUOTE SECTION
+   ============================================ */
+.conclusion-section {
+    padding: 80px 20px;
+    background: var(--dark);
+    text-align: center;
+}
+
+blockquote {
+    font-family: var(--font-head);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: rgba(255,255,255,0.92);
+    max-width: 750px;
+    margin: 0 auto;
+    line-height: 1.7;
+    padding: 0 20px;
+    border: none;
+    position: relative;
+}
+
+/* Decorative quote mark before the blockquote */
+blockquote::before {
+    content: "\201C";            /* Unicode for " */
+    font-size: 6rem;
+    color: var(--green);
+    opacity: 0.4;
+    position: absolute;
+    top: -40px;
+    left: 0;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    font-family: var(--font-body);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+/* Used on the hero text: slides up and fades in */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Used when accordion opens */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE — adjusts for small screens
+   ============================================ */
+@media (max-width: 600px) {
+    .question-box {
+        padding: 26px 20px;
+    }
+
+    .accordion-header {
+        font-size: 1rem;
+        padding: 16px 18px;
+    }
+
+    .accordion-body {
+        padding: 0 18px 20px 18px;
+    }
+
+    blockquote::before {
+        font-size: 4rem;
+        top: -28px;
+    }
 }
