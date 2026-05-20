@@ -1,0 +1,22 @@
+body{
+    background-image: url(IMG_8022.jpg);
+}
+
+h1{
+    color: white;
+}
+.dropdown-title {
+    cursor: pointer;
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.dropdown-content {
+    display: none;
+    padding: 15px;
+    background: #f4f4f4;
+    border-radius: 5px;
+    margin-top: 5px;
+}
